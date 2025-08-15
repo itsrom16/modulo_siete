@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Editar' if book else 'Agregar' }} | Biblioteca{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h5 class="card-title mb-3">{{ 'Editar libro' if book else 'Agregar nuevo libro' }}</h5>
+    <form method="post" action="{{ url_for('edit_post', book_id=book.id) if book else url_for('add_post') }}">
+      <div class="mb-3">
+        <label class="form-label">Título</label>
+        <input name="titulo" class="form-control" value="{{ book.titulo if book else '' }}" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Autor</label>
+        <input name="autor" class="form-control" value="{{ book.autor if book else '' }}" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Género</label>
+        <input name="genero" class="form-control" value="{{ book.genero if book else '' }}" required>
+      </div>
+      <div class="form-check mb-3">
+        <input class="form-check-input" type="checkbox" name="leido" id="leido"
+               {{ 'checked' if book and book.leido else '' }}>
+        <label class="form-check-label" for="leido">Leído</label>
+      </div>
+      <div class="d-flex gap-2">
+        <button class="btn btn-primary" type="submit">{{ 'Guardar cambios' if book else 'Agregar' }}</button>
+        <a class="btn btn-outline-secondary" href="{{ url_for('index') }}">Volver</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

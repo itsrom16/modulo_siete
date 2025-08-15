@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}Listado | Biblioteca{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <form class="row g-2 mb-3" method="get" action="{{ url_for('index') }}">
+      <div class="col-sm-3">
+        <select name="field" class="form-select">
+          <option value="titulo" {{ 'selected' if field=='titulo' else '' }}>Título</option>
+          <option value="autor"  {{ 'selected' if field=='autor'  else '' }}>Autor</option>
+          <option value="genero" {{ 'selected' if field=='genero' else '' }}>Género</option>
+        </select>
+      </div>
+      <div class="col-sm-6">
+        <input class="form-control" type="text" name="q" placeholder="Buscar…" value="{{ q }}">
+      </div>
+      <div class="col-sm-3 d-grid">
+        <button class="btn btn-primary" type="submit">Buscar</button>
+      </div>
+    </form>
+
+    <div class="table-responsive">
+      <table class="table table-striped align-middle">
+        <thead>
+          <tr>
+            <th style="width: 10%">ID</th>
+            <th>Título</th>
+            <th>Autor</th>
+            <th>Género</th>
+            <th>Estado</th>
+            <th style="width: 18%"></th>
+          </tr>
+        </thead>
+        <tbody>
+        {% if books %}
+          {% for bid, b in books %}
+            {{ ui.libro_fila(bid, b) }}
+          {% endfor %}
+        {% else %}
+          <tr><td colspan="6" class="text-center text-muted py-4">No hay libros registrados.</td></tr>
+        {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

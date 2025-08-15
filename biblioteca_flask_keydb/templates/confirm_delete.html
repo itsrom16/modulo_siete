@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Eliminar | Biblioteca{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h5 class="card-title">Confirmar eliminación</h5>
+    {% if book %}
+      <p>Vas a eliminar el libro: <strong>{{ book.titulo }}</strong> ({{ book.autor }}, {{ book.genero }}).</p>
+      <form method="post" action="{{ url_for('delete_post', book_id=book_id) }}" class="d-flex gap-2">
+        <button class="btn btn-danger" type="submit">Eliminar</button>
+        <a class="btn btn-outline-secondary" href="{{ url_for('index') }}">Cancelar</a>
+      </form>
+    {% else %}
+      <div class="alert alert-warning">Libro no encontrado.</div>
+      <a class="btn btn-outline-secondary" href="{{ url_for('index') }}">Volver</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
